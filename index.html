@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园卡在线办理指南</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .page {
+    background: #fff;
+    margin-bottom: 12px;
+    padding: 28px 24px;
+    position: relative;
+  }
+  .cover {
+    background: linear-gradient(135deg, #1a1a8e 0%, #3a3abf 50%, #5a5ad4 100%);
+    color: #fff;
+    text-align: center;
+    padding: 48px 24px 40px;
+    border-radius: 0 0 24px 24px;
+  }
+  .cover .logo {
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .cover h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .cover p {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .cover .tagline {
+    background: rgba(255,255,255,0.18);
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 14px;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .step-num {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #1a1a8e, #3a3abf);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a8e;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+  .step-content ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .step-content ul li {
+    font-size: 13.5px;
+    color: #444;
+    padding: 6px 0 6px 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .step-content ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #3a3abf;
+    font-weight: 700;
+  }
+
+  .highlight-box {
+    background: #f0f0ff;
+    border-left: 4px solid #3a3abf;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  .price-box {
+    background: linear-gradient(135deg, #1a1a8e, #3a3abf);
+    color: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .price-box .label {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .price-box .price {
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .price-box .sub {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 4px;
+  }
+
+  .qr-section {
+    text-align: center;
+    padding: 24px;
+  }
+  .qr-box {
+    background: #fff;
+    border: 2px dashed #3a3abf;
+    border-radius: 16px;
+    padding: 24px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .qr-box .qr-placeholder {
+    width: 160px;
+    height: 160px;
+    background: #f0f0ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    margin: 0 auto 8px;
+  }
+  .qr-box .scan-hint {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #555;
+  }
+  .info-icon {
+    width: 28px;
+    height: 28px;
+    background: #f0f0ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .bottom-tip {
+    background: #fff8e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #7a6000;
+    line-height: 1.7;
+    margin-top: 10px;
+  }
+
+  .footer-page {
+    background: linear-gradient(135deg, #1a1a8e, #3a3abf);
+    color: #fff;
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: 24px 24px 0 0;
+  }
+  .footer-page h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .footer-page p {
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+  .footer-page .contact {
+    margin-top: 16px;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .footer-page .big-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  .footer-page .slogan {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+
+  .page-num {
+    text-align: center;
+    color: #aaa;
+    font-size: 11px;
+    padding: 8px 0 12px;
+  }
+
+  .screenshot-box {
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .screenshot-box .screen-placeholder {
+    background: #e8e8ff;
+    border-radius: 8px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #888;
+  }
+  .screenshot-box .screen-label {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 第1页：封面 -->
+<div class="page cover">
+  <div class="logo">📱</div>
+  <h1>校园卡在线办理指南</h1>
+  <p>沃派王卡铂金版 · 学生专属套餐</p>
+  <div class="tagline">19元/月 · 4年优惠期 · 5G极速网络</div>
+</div>
+
+<!-- 第2页：扫码 -->
+<div class="page">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div class="step-title">长按识别二维码</div>
+  </div>
+  <div class="step-content">
+    <div class="qr-section" style="padding:0;">
+      <div class="qr-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsAQMAAABDsxw2AAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACJElEQVRoge2aUZLCMAxDc7McLTlajsJNsrUkl7QpzO5+K4UWyONHI9kuQym/W21i9dLicRzxbpQaz7hgvYxtWId6x3bH5Thjb9RJ8ljV2AN2CNrbKu+oI7YrrkEb+4yFvI3+nLkb8hr7jrHWdRU8ZtnYN0xxBk4yqx8UvqXemDB+0Nv7GPV9cNfYhi0Lie6R5ozyKA/LGPcgbp5RCzmmLCob27CQrvO0yls04+FsbMfUcNFANLRwOMY+4pxdxtiCpS979txelOapMkhbGtuw/q6AXEN9dxlXjN2wpiEvECS6KeVVzqRHjd0wyctBBSKDkTMnI/0ydse0RXUV7tORQ7ixDSNwRhkGVRUsmWpjzxh8yReZ5zo1srzjbGzF8DkfonqKytZxxtnYf7DO+qh+EwaupHQKExvbMBhXiMw70GcwBHIenMZ2LBRdTRl3HwX9OaNfVRyMrVjJXd24NbhxcLKB1JW/Shm7YHAjM91oTexmEYTUxh4waItRkJdGbZXqmXE2dsFkyAg1yKAqQ0xf8gvGnrBCCrZsS/3Ly8vYEzb1zEgrxiyCRVONsRt2do0EU9pcoxRjdyyXMh1oasvmu0LGTqxRQkGQWt+vsCeEfhnbsE5xWQn5rk6WwlVeY3espbi6s1DLPcNcr39KMXbF+il2zcZbEjb2GZO8GlcY5Jz0jD1gSmuXuImlJ0tONcYuGI3Hlitbjuwd8bLOS5cx9ifsd+sHFgA3m05qe2gAAAAASUVORK5CYII=" style="width:160px;height:160px;border-radius:8px;">
+        
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">👆</div>
+      <div>长按二维码，识别后进入办理页面</div>
+    </div>
+    <div class="highlight-box">
+      💡 提示：建议使用微信扫码，兼容性最佳
+    </div>
+  </div>
+</div>
+<div class="page-num">— 2 / 6 —</div>
+
+<!-- 第3页：填写信息 -->
+<div class="page">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div class="step-title">填写个人信息</div>
+  </div>
+  <div class="step-content">
+    <p>进入页面后，按提示填写以下信息：</p>
+    <ul>
+      <li>姓名（需与身份证一致）</li>
+      <li>身份证号码（实名认证使用）</li>
+      <li>收货地址（仅安徽省内发货）</li>
+      <li>手机号码（接收订单通知）</li>
+    </ul>
+
+    <div class="highlight-box">
+      ⚠️ 地址填写务必详细，否则可能影响配送
+    </div>
+  </div>
+</div>
+<div class="page-num">— 3 / 6 —</div>
+
+<!-- 第4页：实名认证 + 套餐确认 -->
+<div class="page">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <div class="step-title">实名认证 & 订单确认</div>
+  </div>
+  <div class="step-content">
+    <p>信息提交后，进入实名认证环节：</p>
+    <ul>
+      <li>按提示进行人脸识别（仅需几秒）</li>
+      <li>实名认证成功后，订单自动提交</li>
+      <li>可在订单页查看办理进度</li>
+    </ul>
+    <div class="price-box">
+      <div class="label">主推套餐</div>
+      <div class="price">¥19<span style="font-size:16px;font-weight:400;">/月</span></div>
+      <div class="sub">沃派王卡铂金版 | 先扣39返20 | 4年优惠</div>
+    </div>
+    <div class="bottom-tip">
+      📦 预计下单后 3-5 个工作日送达，期间会有客服回访，请一定要接听，否则无法发货
+    </div>
+  </div>
+</div>
+<div class="page-num">— 4 / 6 —</div>
+
+<!-- 第5页：收货激活 -->
+<div class="page">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <div class="step-title">收到卡后 · 激活启用</div>
+  </div>
+  <div class="step-content">
+    <p>收到SIM卡后，按以下步骤激活：</p>
+    <ul>
+      <li>收到货后打开快递，按照快递内激活明白纸步骤激活</li>
+      <li>激活成功，请联系受理员登记加套餐</li>
+      <li>预存100元话费，插卡使用。有任何问题可以联系下方客服微信</li>
+    </ul>
+    <div class="info-row">
+      <div class="info-icon">📞</div>
+      <div>如有疑问，可联系客服微信咨询</div>
+    </div>
+    <div class="highlight-box">
+      💡 温馨提醒：收到卡请先激活，充值后即可使用
+    </div>
+  </div>
+</div>
+<div class="page-num">— 5 / 6 —</div>
+
+<!-- 第6页：尾页 -->
+<div class="page footer-page">
+  <div class="big-icon">🎉</div>
+  <h3>办理成功，流量自由！</h3>
+  <p>如有疑问，请联系客服微信<br>或前往校内营业厅咨询办理</p>
+  <div class="contact">📞 客服微信：15605600310</div>
+  <div class="slogan">—— 沃派王卡 · 校园专属 · 畅享5G ——</div>
+</div>
+<div class="page-num">— 6 / 6 —</div>
+
+</body>
+</html>
